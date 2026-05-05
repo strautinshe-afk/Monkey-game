@@ -1,0 +1,88 @@
+.animated-border {
+    position: relative;
+    padding: 4px; /* Толщина рамки */
+    background: linear-gradient(90deg, #ff00c1, #00fff0);
+    background-size: 400% 400%;
+    border-radius: 12px;
+    animation: moveGradient 5s ease infinite;
+}
+
+@keyframes moveGradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.content {
+    background: #ffffff; /* Цвет внутри карточки */
+    border-radius: 10px;
+    color: white;
+    padding: 20px;
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.1); /* Полупрозрачный фон */
+    backdrop-filter: blur(10px);        /* То самое размытие */
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 8px 32px rgb(255, 255, 255);
+}
+
+.neumorph-button {
+    width: 150px;
+    height: 150px;
+    background: #e0e0e0;
+    border-radius: 30px;
+    /* Светлая тень сверху-слева, темная снизу-справа */
+    box-shadow: 20px 20px 60px #bebebe, 
+               -20px -20px 60px #ffffff;
+    border: none;
+    transition: all 0.2s ease-in-out;
+}
+
+.neumorph-button:active {
+    /* «Вдавливаем» при нажатии */
+    box-shadow: inset 6px 6px 12px #bebebe, 
+                inset -6px -6px 12px #ffffff;
+}
+
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgb(255, 255, 255);
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    /* Устанавливаем твою новую картинку фоном */
+    background: url('images/pixel-beach.png') no-repeat center center fixed;
+    background-size: cover;
+    /* Убираем сглаживание, чтобы пиксель-арт оставался четким */
+    image-rendering: pixelated; 
+}
+
+.game-wrapper {
+    position: relative;
+    box-shadow: 0 0 100px rgba(0, 0, 0, 0.5);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+canvas {
+    display: block;
+    /* Делаем сам холст полностью прозрачным */
+    background-color: transparent; 
+    /* Убираем размытие (blur), чтобы фон не "мылил" картинку */
+    backdrop-filter: none; 
+}
